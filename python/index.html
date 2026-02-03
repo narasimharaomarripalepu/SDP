@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Biometric Sensor | Module 1</title>
+    <meta name="description"
+        content="High-precision keystroke dynamics capture for hybrid quantum-biometric authentication">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'monospace'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'quantum': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        'bio': {
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white font-sans antialiased">
+
+    <!-- Animated Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="quantum-grid"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-quantum-500/10 border border-quantum-500/20 mb-4">
+                <span class="w-2 h-2 rounded-full bg-quantum-400 animate-pulse"></span>
+                <span class="text-quantum-300 text-sm font-medium tracking-wide">MODULE 1: BIOMETRIC SENSOR</span>
+            </div>
+            <h1
+                class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-quantum-400 via-bio-400 to-quantum-400 bg-clip-text text-transparent mb-3">
+                Keystroke Dynamics Capture
+            </h1>
+            <p class="text-slate-400 max-w-md mx-auto">
+                High-precision behavioral biometric extraction using sub-millisecond timing analysis
+            </p>
+        </header>
+
+        <!-- Sensor Card -->
+        <main class="w-full max-w-2xl">
+            <div class="glass-card rounded-2xl p-8 shadow-2xl shadow-quantum-500/10">
+
+                <!-- Mode Selection -->
+                <div class="flex justify-center mb-8">
+                    <div class="bg-slate-800/50 p-1 rounded-xl flex items-center border border-slate-700/50 relative">
+                        <!-- Sliding Background -->
+                        <div id="modeHighlight"
+                            class="absolute h-full w-1/2 bg-gradient-to-r from-quantum-600 to-bio-600 rounded-lg transition-all duration-300 left-0">
+                        </div>
+
+                        <button id="modeEnroll"
+                            class="relative z-10 px-6 py-2 rounded-lg text-sm font-medium text-white transition-colors w-32 flex items-center justify-center gap-2">
+                            <span>📝</span> Enroll
+                        </button>
+                        <button id="modeAuth"
+                            class="relative z-10 px-6 py-2 rounded-lg text-sm font-medium text-slate-400 transition-colors w-32 flex items-center justify-center gap-2">
+                            <span>🔐</span> Auth
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Indicator -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div id="statusIndicator" class="status-dot status-waiting"></div>
+                        <span id="statusText" class="text-sm text-slate-400">Awaiting input...</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Precision: performance.now()</span>
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="mb-6">
+                    <label for="passwordInput" class="block text-sm font-medium text-slate-300 mb-2">
+                        Enter Password: <code
+                            class="text-quantum-400 bg-quantum-500/10 px-2 py-1 rounded">.tie5Roanl</code>
+                        <span class="text-slate-500 ml-2">(10 chars + Enter)</span>
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="passwordInput"
+                            class="password-input w-full px-5 py-4 bg-slate-800/50 border-2 border-slate-700 rounded-xl font-mono text-xl tracking-widest text-center focus:outline-none focus:border-quantum-500 transition-all duration-300"
+                            placeholder="Type the password..." maxlength="10" autocomplete="off" spellcheck="false">
+                        <div id="flashOverlay" class="flash-overlay"></div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs text-slate-500 mb-2">
+                        <span>Progress</span>
+                        <span id="charCount">0 / 10 characters</span>
+                    </div>
+                    <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progressBar"
+                            class="h-full bg-gradient-to-r from-quantum-500 to-bio-500 rounded-full transition-all duration-300 ease-out"
+                            style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Rhythm Visualizer -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-slate-300">Keystroke Rhythm</span>
+                        <button id="resetBtn"
+                            class="text-xs px-3 py-1 bg-red-500/10 text-red-400 rounded-lg hover:bg-red-500/20 transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                    <div id="rhythmBar"
+                        class="rhythm-container flex items-end gap-1 h-16 bg-slate-800/50 rounded-xl p-3 overflow-hidden">
+                        <!-- Rhythm bars will be dynamically added here -->
+                        <div class="rhythm-placeholder text-slate-600 text-xs w-full text-center self-center">
+                            Keystroke rhythm will appear here...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Extraction Info -->
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="feature-stat p-3 bg-slate-800/30 rounded-xl">
+                        <div id="holdCount" class="text-2xl font-bold text-quantum-400">0</div>
+                        <div class="text-xs text-slate-500">Hold Times</div>
+                    </div>
+                    <div class="feature-stat p-3 bg-slate-800/30 rounded-xl">
+                        <div id="udCount" class="text-2xl font-bold text-bio-400">0</div>
+                        <div class="text-xs text-slate-500">UD Latencies</div>
+                    </div>
+                    <div class="feature-stat p-3 bg-slate-800/30 rounded-xl">
+                        <div id="ddCount" class="text-2xl font-bold text-emerald-400">0</div>
+                        <div class="text-xs text-slate-500">DD Latencies</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Output Panel -->
+            <div id="outputPanel" class="mt-6 hidden">
+                <div class="glass-card rounded-2xl p-6 border-2 border-emerald-500/30">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span class="font-semibold text-emerald-400">Feature Vector Extracted!</span>
+                    </div>
+                    <div class="bg-slate-900/80 rounded-xl p-4 overflow-x-auto max-h-48">
+                        <pre id="featureOutput" class="text-xs font-mono text-slate-300 whitespace-pre-wrap"></pre>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-4 flex gap-3">
+                        <button id="copyBtn"
+                            class="py-2 px-4 bg-quantum-600 hover:bg-quantum-700 rounded-lg text-sm font-medium transition-colors">
+                            Copy to Clipboard
+                        </button>
+                        <button id="retryBtn"
+                            class="py-2 px-4 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">
+                            Capture Again
+                        </button>
+                    </div>
+
+                    <!-- AUTHENTICATE BUTTON - Module 5 -->
+                    <div class="mt-4 pt-4 border-t border-slate-700">
+                        <button id="authenticateBtn"
+                            class="w-full py-4 px-6 bg-gradient-to-r from-quantum-600 via-bio-500 to-quantum-600 hover:from-quantum-500 hover:via-bio-400 hover:to-quantum-500 rounded-xl text-lg font-bold transition-all duration-300 shadow-lg shadow-quantum-500/30 flex items-center justify-center gap-3">
+                            <span class="text-2xl">🔐</span>
+                            <span>Authenticate Now</span>
+                            <span class="text-xs bg-white/20 px-2 py-1 rounded-full">Quantum + ML</span>
+                        </button>
+                        <p class="text-center text-xs text-slate-500 mt-2">
+                            Runs IsolationForest + Quantum Swap Test with Adaptive Fusion
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authentication Result Panel (Module 5) -->
+            <div id="authResultPanel" class="mt-6 hidden">
+                <div id="authResultCard" class="glass-card rounded-2xl p-6 border-2 transition-all duration-500">
+
+                    <!-- Hybrid Decision Header -->
+                    <div class="text-center mb-6">
+                        <div id="decisionIcon" class="text-6xl mb-3">🔐</div>
+                        <h2 id="decisionStatus" class="text-2xl font-bold mb-2">Analyzing...</h2>
+                        <p id="decisionSubtext" class="text-slate-400 text-sm">Hybrid Quantum-Classical Authentication
+                        </p>
+                    </div>
+
+                    <!-- Hybrid Score Display -->
+                    <div class="bg-slate-900/60 rounded-xl p-4 mb-6">
+                        <div class="text-center">
+                            <span class="text-slate-400 text-sm">HYBRID TRUST SCORE</span>
+                            <div id="hybridScoreDisplay"
+                                class="text-5xl font-bold bg-gradient-to-r from-quantum-400 to-bio-400 bg-clip-text text-transparent my-2">
+                                0.00
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-3 mt-3 overflow-hidden">
+                                <div id="hybridScoreBar"
+                                    class="h-full rounded-full transition-all duration-1000 ease-out"
+                                    style="width: 0%; background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);">
+                                </div>
+                            </div>
+                            <!-- Threshold markers -->
+                            <div class="flex justify-between text-xs text-slate-500 mt-1 px-1">
+                                <span>0.0</span>
+                                <span class="text-red-400">|0.65</span>
+                                <span class="text-amber-400">|0.85</span>
+                                <span>1.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decision Legend -->
+                    <div class="grid grid-cols-3 gap-2 mb-6 px-1">
+                        <div class="text-center p-2 rounded-lg bg-red-500/10 border border-red-500/20">
+                            <div class="text-[10px] text-red-400 font-bold uppercase">Denied</div>
+                            <div class="text-[10px] text-slate-500">
+                                < 0.65</div>
+                            </div>
+                            <div class="text-center p-2 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                                <div class="text-[10px] text-amber-400 font-bold uppercase">Step-Up</div>
+                                <div class="text-[10px] text-slate-500">0.65 - 0.85</div>
+                            </div>
+                            <div class="text-center p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                                <div class="text-[10px] text-emerald-400 font-bold uppercase">Genuine</div>
+                                <div class="text-[10px] text-slate-500">> 0.85</div>
+                            </div>
+                        </div>
+
+                        <!-- Trust Meters Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <!-- Classical Trust Meter -->
+                            <div class="bg-slate-800/50 rounded-xl p-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                                    <span class="text-sm font-medium text-slate-300">Classical ML</span>
+                                </div>
+                                <div class="relative">
+                                    <div id="classicalScore" class="text-3xl font-bold text-blue-400 mb-2">0.00</div>
+                                    <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                                        <div id="classicalBar"
+                                            class="h-full bg-blue-500 rounded-full transition-all duration-700"
+                                            style="width: 0%;"></div>
+                                    </div>
+                                    <div class="flex justify-between mt-2 text-xs">
+                                        <span class="text-slate-500">IsolationForest</span>
+                                        <span id="classicalWeight" class="text-blue-400">β = 0.0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quantum Trust Meter -->
+                            <div class="bg-slate-800/50 rounded-xl p-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                                    <span class="text-sm font-medium text-slate-300">Quantum Fidelity</span>
+                                </div>
+                                <div class="relative">
+                                    <div id="quantumScore" class="text-3xl font-bold text-purple-400 mb-2">0.00</div>
+                                    <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                                        <div id="quantumBar"
+                                            class="h-full bg-purple-500 rounded-full transition-all duration-700"
+                                            style="width: 0%;"></div>
+                                    </div>
+                                    <div class="flex justify-between mt-2 text-xs">
+                                        <span class="text-slate-500">Swap Test</span>
+                                        <span id="quantumWeight" class="text-purple-400">α = 0.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weight Reason & Security Override -->
+                        <div id="fusionInfo" class="bg-slate-900/40 rounded-lg p-3 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-slate-400">Adaptive Weighting:</span>
+                                <span id="weightReason" class="text-xs text-quantum-400">Balanced</span>
+                            </div>
+                            <div id="securityOverrideAlert"
+                                class="hidden mt-2 p-2 bg-red-500/20 rounded-lg border border-red-500/30">
+                                <span class="text-xs text-red-400">🚨 Security Override: Obvious impostor detected (ML <
+                                        0.4)</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="flex justify-center">
+                            <button id="newAttemptBtn"
+                                class="py-3 px-6 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                                <span>🔄</span>
+                                <span>Try Another Attempt</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center text-slate-600 text-sm">
+            <p>Hybrid Quantum-Biometric Authentication System</p>
+            <p class="text-xs mt-1">Sub-millisecond precision keystroke dynamics</p>
+        </footer>
+    </div>
+
+    <!-- Step-Up Security Question Modal -->
+    <div id="stepUpModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+        <!-- Modal Content -->
+        <div
+            class="relative z-10 w-full max-w-md glass-card rounded-2xl p-8 shadow-2xl shadow-amber-500/20 border border-amber-500/30 animate-pulse">
+            <!-- Header -->
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-3">🔐</div>
+                <h2 class="text-2xl font-bold text-amber-400 mb-2">Step-Up Authentication</h2>
+                <p class="text-slate-400 text-sm">Your typing pattern needs additional verification</p>
+            </div>
+
+            <!-- Security Question -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-slate-300 mb-2">Security Question</label>
+                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
+                    <p id="securityQuestion" class="text-quantum-400 font-medium">What is your first pet's name?</p>
+                </div>
+            </div>
+
+            <!-- Answer Input -->
+            <div class="mb-6">
+                <label for="securityAnswer" class="block text-sm font-medium text-slate-300 mb-2">Your Answer</label>
+                <input type="text" id="securityAnswer"
+                    class="w-full px-4 py-3 bg-slate-800/50 border-2 border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500 transition-all duration-300"
+                    placeholder="Enter your answer..." autocomplete="off">
+            </div>
+
+            <!-- Error Message -->
+            <div id="stepUpError"
+                class="hidden mb-4 p-3 bg-red-500/20 border border-red-500/40 rounded-lg text-red-400 text-sm text-center">
+                Error message here
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-3">
+                <button id="cancelStepUpBtn"
+                    class="flex-1 py-3 px-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                    <span>❌</span>
+                    <span>Cancel</span>
+                </button>
+                <button id="verifySecurityBtn"
+                    class="flex-1 py-3 px-4 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-amber-500/30">
+                    <span>🔓</span>
+                    <span>Verify</span>
+                </button>
+            </div>
+
+            <!-- Info Text -->
+            <p class="text-center text-xs text-slate-500 mt-4">
+                Correct answer will enroll your current typing pattern for future logins
+            </p>
+        </div>
+    </div>
+
+    <!-- Sensor Script -->
+    <script src="sensor.js"></script>
+</body>
+
+</html>

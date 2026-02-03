@@ -1,0 +1,375 @@
+/* ================================================
+   QUANTUM BIOMETRIC SENSOR - CUSTOM STYLES
+   Module 1: Keystroke Dynamics Capture
+   ================================================ */
+
+/* === Base Styles === */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* === Glass Morphism Card === */
+.glass-card {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* === Quantum Grid Background === */
+.quantum-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* === Floating Orbs === */
+.floating-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.4), transparent);
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.4), transparent);
+    bottom: -5%;
+    right: -5%;
+    animation-delay: -7s;
+}
+
+.orb-3 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -14s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate(30px, -30px) scale(1.05);
+    }
+
+    50% {
+        transform: translate(-20px, 20px) scale(0.95);
+    }
+
+    75% {
+        transform: translate(-30px, -20px) scale(1.02);
+    }
+}
+
+/* === Status Indicator === */
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-waiting {
+    background: #f59e0b;
+}
+
+.status-waiting::after {
+    background: #f59e0b;
+}
+
+.status-capturing {
+    background: #22c55e;
+}
+
+.status-capturing::after {
+    background: #22c55e;
+}
+
+.status-complete {
+    background: #0ea5e9;
+}
+
+.status-complete::after {
+    background: #0ea5e9;
+}
+
+.status-enrolling {
+    background: #8b5cf6;
+    animation: enrollPulse 0.5s ease-in-out infinite;
+}
+
+.status-enrolling::after {
+    background: #8b5cf6;
+}
+
+@keyframes enrollPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.status-error {
+    background: #ef4444;
+}
+
+.status-error::after {
+    background: #ef4444;
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* === Password Input === */
+.password-input {
+    caret-color: #0ea5e9;
+    letter-spacing: 0.5em;
+}
+
+.password-input::placeholder {
+    letter-spacing: 0.1em;
+    color: rgba(148, 163, 184, 0.4);
+}
+
+.password-input:focus {
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+/* === Flash Overlay for Reset === */
+.flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(239, 68, 68, 0.5);
+    border-radius: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease-out;
+}
+
+.flash-overlay.active {
+    animation: flashRed 0.4s ease-out;
+}
+
+@keyframes flashRed {
+    0% {
+        opacity: 0.8;
+        box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.8);
+    }
+
+    100% {
+        opacity: 0;
+        box-shadow: inset 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+/* === Rhythm Visualizer === */
+.rhythm-container {
+    min-height: 64px;
+    align-items: flex-end;
+}
+
+.rhythm-bar {
+    flex: 1;
+    max-width: 40px;
+    min-width: 20px;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.2s ease-out;
+    position: relative;
+}
+
+.rhythm-bar::after {
+    content: attr(data-time);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8px;
+    color: rgba(148, 163, 184, 0.6);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.rhythm-bar:hover::after {
+    opacity: 1;
+}
+
+.rhythm-bar.hold {
+    background: linear-gradient(to top, #0ea5e9, #38bdf8);
+    box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
+}
+
+.rhythm-bar.ud {
+    background: linear-gradient(to top, #8b5cf6, #a78bfa);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+
+.rhythm-bar.dd {
+    background: linear-gradient(to top, #10b981, #34d399);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.rhythm-placeholder {
+    font-style: italic;
+}
+
+/* === Feature Stats === */
+.feature-stat {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* === Feature Output === */
+#featureOutput {
+    line-height: 1.6;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#featureOutput::-webkit-scrollbar {
+    width: 6px;
+}
+
+#featureOutput::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 3px;
+}
+
+#featureOutput::-webkit-scrollbar-thumb {
+    background: rgba(14, 165, 233, 0.5);
+    border-radius: 3px;
+}
+
+#featureOutput::-webkit-scrollbar-thumb:hover {
+    background: rgba(14, 165, 233, 0.7);
+}
+
+/* === Animations === */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#outputPanel:not(.hidden) {
+    animation: slideUp 0.4s ease-out;
+}
+
+/* === Button Interactions === */
+button {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* === Responsive Adjustments === */
+@media (max-width: 640px) {
+    .password-input {
+        font-size: 1rem;
+        letter-spacing: 0.3em;
+        padding: 0.75rem 1rem;
+    }
+
+    .rhythm-container {
+        height: 48px;
+    }
+
+    .floating-orb {
+        filter: blur(60px);
+        opacity: 0.3;
+    }
+}
+
+/* === Custom Scrollbar for Body === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #0ea5e9, #8b5cf6);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #38bdf8, #a78bfa);
+}
